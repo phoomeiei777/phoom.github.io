@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Smoothie – Healthy E-Commerce Store – Sadit Saenwandee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-display: 'Cabinet Grotesk', 'Syne', 'Plus Jakarta Sans', sans-serif;
+      --white:   #ffffff;
+      --bg:      #f0f0ee;
+      --card:    #e8e8e6;
+      --border:  #d0d0ce;
+      --muted:   #888886;
+      --text:    #0a0a0a;
+      --subtle:  #3a3a38;
+      --accent:  #0a0a0a;
+      --accent2: #666664;
+      --tag-bg:  #d8d8d6;
+      --tag-txt: #0a0a0a;
+      --shadow:  none;
+      --radius:  2px;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--text); text-decoration: none; }
+    a:hover { opacity: .6; text-decoration: none; }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(240,240,238,.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .2s, box-shadow .2s;
+    }
+
+    nav.scrolled {
+      background: rgba(240,240,238,.97);
+      box-shadow: 0 1px 16px rgba(0,0,0,.07);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: .8px;
+      color: var(--text);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity .18s;
+    }
+    .nav-logo:hover { opacity: .6; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .18s;
+      text-decoration: none;
+      position: relative;
+      letter-spacing: .3px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      opacity: 1;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--text);
+      transition: width .2s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    /* ── Nav Right & Lang toggle ── */
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s;
+      flex-shrink: 0;
+    }
+    .lang-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Top Bar */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 96px 56px 0;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      transition: all .18s ease;
+      text-decoration: none;
+    }
+    .proj-nav-btn:hover {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      opacity: 1;
+      transform: none;
+    }
+    .proj-nav-btn svg { width: 14px; height: 14px; }
+
+    .proj-indicator {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+      letter-spacing: 1px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      transition: all .18s ease;
+      text-decoration: none;
+    }
+    .back-btn:hover {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      opacity: 1;
+      transform: none;
+    }
+    .back-btn svg { width: 15px; height: 15px; }
+
+    .breadcrumbs {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .3px;
+    }
+    .breadcrumbs span { color: var(--text); font-weight: 600; }
+
+    /* Main Showcase Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 44px 56px 60px;
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Left Side: Info */
+    .showcase-info {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 6.2vw, 84px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1.0;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 17px;
+      color: var(--subtle);
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    /* Technologies Used Section */
+    .tech-header {
+      font-family: var(--font-display);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .tech-header-icon {
+      color: var(--muted);
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tech-pills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 560px;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 7px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background .18s, border-color .18s;
+    }
+    .tech-badge:hover {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      transform: none;
+    }
+
+    .tech-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+    .tech-icon-wide  { width: 30px; }
+    .tech-icon-rounded { border-radius: 4px; }
+
+    .icon { font-size: 16px; }
+
+    /* Right Side: Preview */
+    .showcase-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeUp .7s cubic-bezier(.22,1,.36,1) .15s both;
+    }
+
+    .browser-frame {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .browser-top {
+      background: var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browser-dots { display: flex; align-items: center; gap: 7px; }
+    .browser-dot  { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+
+    /* Switcher Tabs */
+    .view-tabs {
+      display: flex;
+      background: var(--bg);
+      border-radius: 2px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all .18s ease;
+      font-family: inherit;
+    }
+    .view-tab.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .browser-body {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .browser-body img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9.5;
+      object-fit: cover;
+      display: block;
+      transition: opacity .3s ease;
+    }
+
+    /* Phone display (FriendsFind) */
+    .phones-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .phone-card {
+      flex: 1;
+      max-width: 180px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .phone-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .preview-caption {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      header { padding: 92px 32px 0; }
+      main { padding: 36px 32px 60px; }
+      .showcase-grid { grid-template-columns: 1fr; gap: 48px; }
+      .phones-row { flex-wrap: wrap; }
+      .phone-card { max-width: 220px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 13px; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; height: 60px; }
+      .nav-logo { font-size: 14px; }
+      .nav-right-group { gap: 10px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .lang-btn { padding: 4px 8px; font-size: 10px; }
+      header { padding: 80px 20px 0; }
+      main { padding: 24px 20px 48px; }
+      .project-title { font-size: 40px; letter-spacing: -1.5px; }
+      .view-tab { padding: 4px 10px; font-size: 10px; }
+      .phone-card { max-width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Sadit Saenwandee</a>
+    <div class="nav-right-group">
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects" class="active">Projects</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+      </ul>
+      <button id="lang-toggle" class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
+        <span id="lang-label">TH</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="top-nav">
+      <div class="nav-left">
+        <a class="back-btn" href="index.html#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back
+        </a>
+        <span class="breadcrumbs">Projects &nbsp;&rsaquo;&nbsp; <span>Mr. Smoothie E-Commerce Store</span></span>
+      </div>
+      <div class="nav-right">
+        <a class="proj-nav-btn" href="friendsfind.html" title="Previous: FriendsFind">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Prev</span>
+        </a>
+        <span class="proj-indicator">03 / 03</span>
+        <a class="proj-nav-btn" href="kuhlertech.html" title="Next: KuhlerTech">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Showcase (Exact Reference Layout) -->
+  <main>
+    <div class="showcase-grid">
+
+      <!-- Left Column: Title, Description, Technologies Used -->
+      <div class="showcase-info">
+        <h1 class="project-title">
+          Mr. Smoothie<br>Healthy E-Commerce Store
+        </h1>
+
+        <p class="project-desc">
+          A healthy smoothie e-commerce platform featuring an interactive custom smoothie builder, ready-to-order menu catalog, cart and checkout flow, alongside an administrative dashboard for real-time inventory and order management.
+        </p>
+
+        <div class="tech-header">
+          <span class="tech-header-icon">&lt;/&gt;</span>
+          Technologies Used
+        </div>
+
+        <div class="tech-pills-list">
+          <span class="tech-badge"><img src="logos/logo-java.png" alt="Java" class="tech-icon tech-icon-wide" /> Java</span>
+          <span class="tech-badge"><img src="logos/logo-springboot.png" alt="Spring Boot" class="tech-icon" /> Spring Boot</span>
+          <span class="tech-badge"><img src="logos/logo-javascript.png" alt="JavaScript" class="tech-icon tech-icon-rounded" /> JavaScript</span>
+          <span class="tech-badge"><img src="logos/logo-mysql.png" alt="MySQL" class="tech-icon tech-icon-wide" /> MySQL</span>
+          <span class="tech-badge"><img src="logos/logo-figma.png" alt="Figma" class="tech-icon" /> Figma</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Mockup Preview Window -->
+      <div class="showcase-preview">
+        <div class="browser-frame">
+          <div class="browser-top">
+            <div class="browser-dots">
+              <span class="browser-dot dot-r"></span>
+              <span class="browser-dot dot-y"></span>
+              <span class="browser-dot dot-g"></span>
+            </div>
+            <div class="view-tabs">
+              <button class="view-tab active" onclick="switchView('menu', this)">Smoothie Menu</button>
+              <button class="view-tab" onclick="switchView('custom', this)">Custom Builder</button>
+              <button class="view-tab" onclick="switchView('admin', this)">Admin Management</button>
+            </div>
+          </div>
+          <div class="browser-body">
+            <img id="project-img" src="images/smoothy-menu.jpg" alt="Mr. Smoothie Menu" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchView(type, btn) {
+      const img = document.getElementById('project-img');
+      document.querySelectorAll('.view-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      img.style.opacity = '0.3';
+      setTimeout(() => {
+        if (type === 'menu') {
+          img.src = 'images/smoothy-menu.jpg';
+          img.alt = 'Mr. Smoothie Menu';
+        } else if (type === 'custom') {
+          img.src = 'images/smoothy-custom.jpg';
+          img.alt = 'Custom Smoothie Builder';
+        } else if (type === 'admin') {
+          img.src = 'images/smoothy-admin.jpg';
+          img.alt = 'Admin Management Dashboard';
+        }
+        img.style.opacity = '1';
+      }, 150);
+    }
+
+    // Scroll effect for navbar
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') window.location.href = 'friendsfind.html';
+      if (e.key === 'ArrowRight') window.location.href = 'kuhlertech.html';
+    });
+
+    // ── Language Toggle (Descriptions Only) ──────────
+    const translations = {
+      th: {
+        'project-desc': 'แพลตฟอร์ม E-Commerce ร้านสมูทตี้เพื่อสุขภาพ โดดเด่นด้วยระบบปรับแต่งสูตรสมูทตี้ตามความชอบ (Custom Builder), แคตตาล็อกเมนูพร้อมสั่ง, ระบบตะกร้าสินค้าและการชำระเงิน พร้อมแดชบอร์ดผู้ดูแลระบบสำหรับการจัดการสต็อกและคำสั่งซื้อแบบเรียลไทม์'
+      }
+    };
+
+    let currentLang = localStorage.getItem('site_lang') || 'en';
+
+    function storeEN(el) {
+      if (!el.dataset.en) el.dataset.en = el.textContent.trim();
+    }
+
+    function swap(el, thVal) {
+      if (!el) return;
+      storeEN(el);
+      el.textContent = currentLang === 'th' ? thVal : el.dataset.en;
+    }
+
+    function applyLang() {
+      swap(document.querySelector('.project-desc'), translations.th['project-desc']);
+    }
+
+    window.toggleLang = function() {
+      currentLang = currentLang === 'en' ? 'th' : 'en';
+      localStorage.setItem('site_lang', currentLang);
+      const label = document.getElementById('lang-label');
+      if (label) label.textContent = currentLang === 'en' ? 'TH' : 'EN';
+      applyLang();
+    };
+
+    if (currentLang === 'th') {
+      const label = document.getElementById('lang-label');
+      if (label) label.textContent = 'EN';
+      applyLang();
+    }
+  </script>
+
+</body>
+</html>
