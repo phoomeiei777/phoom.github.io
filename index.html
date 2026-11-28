@@ -283,6 +283,32 @@
       flex-shrink: 0;
     }
 
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s cubic-bezier(.22,1,.36,1), transform .25s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
     .hero-cta {
       display: inline-flex;
       align-items: center;
@@ -1224,7 +1250,7 @@
               </svg>
               +080-374-5999
             </a>
-            <a class="contact-chip" href="mailto:sadit.saenwandee1@gmail.com">
+            <a class="contact-chip" href="mailto:sadit.saenwandee1@gmail.com" onclick="handleEmailClick(event)" title="Click to email or copy">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="M2 7l10 7 10-7" />
@@ -1607,7 +1633,7 @@
     <div class="footer-sub">Digital Technology · Software Engineering · SUT</div>
     <div class="footer-links">
       <a href="tel:+66803745999">📞 +080-374-5999</a>
-      <a href="mailto:sadit.saenwandee1@gmail.com">✉️ sadit.saenwandee1@gmail.com</a>
+      <a href="mailto:sadit.saenwandee1@gmail.com" onclick="handleEmailClick(event)">✉️ sadit.saenwandee1@gmail.com</a>
     </div>
     <div class="footer-copy">© 2026 Sadit Saenwandee. All rights reserved.</div>
   </footer>
@@ -1777,6 +1803,45 @@
       if (label) label.textContent = 'EN';
       applyLang();
     }
+
+    // ── Email Click Handler (Works reliably everywhere) ─
+    function showToast(msg) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    window.handleEmailClick = function(e) {
+      if (e) e.preventDefault();
+      const email = 'sadit.saenwandee1@gmail.com';
+      
+      // 1. Copy to clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+
+      // 2. Alert Toast
+      const isThai = currentLang === 'th';
+      showToast(isThai ? '✓ คัดลอกอีเมลแล้ว: ' + email : '✓ Email copied: ' + email);
+
+      // 3. Open compose
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = 'mailto:' + email;
+      } else {
+        // Desktop: Open Gmail web compose in a new tab (works 100% on any browser without mail app)
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + email, '_blank');
+      }
+    };
   </script>
 
 </body>
