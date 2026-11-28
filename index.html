@@ -1062,7 +1062,7 @@
       .container { padding: 0 32px; }
       .nav-links { gap: 20px; }
       .hero-layout { grid-template-columns: 1fr 300px; gap: 40px; }
-      .hero-name { font-size: clamp(50px, 7vw, 68px); letter-spacing: -2px; }
+      .hero-name { font-size: clamp(48px, 7vw, 64px); letter-spacing: -2px; }
       .about-grid { grid-template-columns: 1fr 1fr; }
       .about-card.about-desc { grid-column: 1 / -1; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -1071,37 +1071,84 @@
       .exp-flip-card { min-height: 320px; }
     }
 
-    /* iPad Portrait & Mobile (<= 768px) */
+    /* iPad Portrait & iPhone (<= 768px) */
     @media (max-width: 768px) {
-      nav { padding: 0 20px; height: 62px; }
-      #progress-bar { top: 62px; }
-      .nav-right { gap: 12px; }
+      section { padding: 60px 0; }
+      #hero { min-height: auto; padding-top: 104px; padding-bottom: 36px; }
+
+      /* Sleek 2-Row Navbar for Mobile */
+      nav {
+        height: auto !important;
+        padding: 12px 20px 10px !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+      }
+      #progress-bar { top: auto; bottom: 0; }
+      .nav-logo {
+        font-size: 14px;
+        letter-spacing: .5px;
+        white-space: nowrap;
+        order: 1;
+      }
+      .nav-right {
+        order: 2;
+        display: contents;
+      }
+      .lang-btn {
+        order: 2;
+        margin-left: auto;
+        padding: 4px 10px;
+        font-size: 11px;
+      }
       .nav-links {
-        gap: 14px;
+        order: 3;
+        width: 100%;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: flex-start;
+        gap: 16px;
         overflow-x: auto;
         white-space: nowrap;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
       .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { font-size: 13px; }
-      .lang-btn { padding: 4px 9px; font-size: 10px; }
+      .nav-links a { font-size: 12.5px; }
+
       .container { padding: 0 20px; }
       .hero-layout {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 28px;
         text-align: left;
       }
-      .hero-photo-wrap { order: -1; margin: 0 auto; }
-      .hero-photo-frame { max-width: 240px; }
-      .hero-name { font-size: clamp(40px, 9vw, 54px); letter-spacing: -2px; line-height: 1.0; }
-      .hero-desc { font-size: 15px; line-height: 1.65; }
-      .hero-contact { flex-wrap: wrap; gap: 8px; }
-      .contact-chip { font-size: 12px; padding: 6px 12px; }
+      .hero-photo-wrap {
+        order: -1;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 240px;
+      }
+      .hero-photo-frame {
+        max-width: 220px;
+        margin: 0 auto;
+        border-radius: 4px;
+      }
+      .hero-photo-label { display: none; } /* Hide duplicate name on mobile */
+
+      .hero-badge { margin-bottom: 12px; font-size: 11px; }
+      .hero-name { font-size: clamp(38px, 10vw, 50px); letter-spacing: -2px; line-height: 1.0; margin-bottom: 16px; }
+      .hero-desc { font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+      .hero-contacts { flex-direction: column; width: 100%; gap: 8px; margin-bottom: 24px; }
+      .contact-chip { width: 100%; justify-content: center; font-size: 13px; padding: 10px 16px; }
+      .hero-cta { width: 100%; justify-content: center; font-size: 14px; padding: 14px 20px; }
+
       .about-grid { grid-template-columns: 1fr; gap: 12px; }
       .about-card.about-desc { grid-column: auto; }
+      .about-card, .skill-card, .exp-card { padding: 22px 18px; }
       .skills-grid { grid-template-columns: 1fr; gap: 12px; }
-      .project-card { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
+      .project-card { grid-template-columns: 1fr; gap: 24px; padding: 24px 18px; }
+      .project-name { font-size: 24px; }
       .timeline-item { grid-template-columns: 1fr; }
       .timeline-item::before { display: none; }
       .timeline-time { text-align: left; margin-bottom: 4px; }
@@ -1109,35 +1156,24 @@
       .timeline-body::before { display: none; }
       .exp-grid { grid-template-columns: 1fr; gap: 16px; }
       .exp-flip-card { min-height: 290px; }
-      .exp-card { padding: 24px 20px; }
-      .section-title { font-size: clamp(30px, 7vw, 42px); }
+      .section-title { font-size: clamp(28px, 7vw, 38px); }
       .section-label { font-size: 11px; }
       .footer-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .scroll-indicator { display: none; }
     }
 
     /* iPhone / Compact Mobile (<= 480px) */
     @media (max-width: 480px) {
-      nav { padding: 0 16px; height: 58px; }
-      #progress-bar { top: 58px; }
-      .nav-logo { font-size: 13px; letter-spacing: .5px; }
-      .nav-right { gap: 8px; }
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 11.5px; }
-      .lang-btn { padding: 3px 7px; font-size: 9.5px; }
+      nav { padding: 10px 16px 8px !important; }
       .container { padding: 0 16px; }
-      .hero-layout { gap: 26px; }
-      .hero-photo-frame { max-width: 200px; }
+      .hero-photo-frame { max-width: 190px; }
       .hero-name { font-size: clamp(32px, 10vw, 42px); letter-spacing: -1.5px; }
-      .hero-desc { font-size: 14px; line-height: 1.6; }
-      .hero-cta { width: 100%; justify-content: center; font-size: 13.5px; padding: 12px 18px; }
-      .hero-contact { flex-direction: column; width: 100%; }
-      .contact-chip { width: 100%; justify-content: center; }
-      .about-card, .skill-card, .exp-card { padding: 20px 16px; }
-      .project-card { padding: 20px 16px; }
-      .project-name { font-size: 22px; }
+      .hero-desc { font-size: 14px; }
+      .about-card, .skill-card, .exp-card { padding: 18px 14px; }
+      .project-card { padding: 18px 14px; }
+      .project-name { font-size: 21px; }
       .exp-flip-card { min-height: 270px; }
-      .exp-badge-wrap { gap: 6px; }
-      .section-title { font-size: clamp(26px, 8vw, 34px); }
+      .section-title { font-size: clamp(25px, 8vw, 32px); }
     }
   </style>
 </head>

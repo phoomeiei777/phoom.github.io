@@ -458,19 +458,46 @@
 
     /* iPad Portrait & Mobile (<= 768px) */
     @media (max-width: 768px) {
-      nav { padding: 0 20px; height: 62px; }
-      .nav-right-group { gap: 12px; }
+      nav {
+        height: auto !important;
+        padding: 12px 20px 10px !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+      }
+      .nav-logo {
+        font-size: 14px;
+        letter-spacing: .5px;
+        white-space: nowrap;
+        order: 1;
+      }
+      .nav-right-group {
+        order: 2;
+        display: contents;
+      }
+      .lang-btn {
+        order: 2;
+        margin-left: auto;
+        padding: 4px 10px;
+        font-size: 11px;
+      }
       .nav-links {
-        gap: 14px;
+        order: 3;
+        width: 100%;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: flex-start;
+        gap: 16px;
         overflow-x: auto;
         white-space: nowrap;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
       }
       .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { font-size: 13px; }
-      .lang-btn { padding: 4px 9px; font-size: 10px; }
-      header { padding: 80px 20px 0; }
+      .nav-links a { font-size: 12.5px; }
+
+      header { padding: 92px 20px 0; }
       main { padding: 24px 20px 48px; }
       .top-nav { gap: 12px; }
       .breadcrumbs { font-size: 13px; }
